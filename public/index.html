@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulse Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <section class="join-panel" id="joinPanel">
+        <div class="join-card">
+          <p class="eyebrow">REAL-TIME CHAT APPLICATION</p>
+          <h1>Pulse Chat</h1>
+          <p class="intro">
+            Jump into a live room, chat instantly, and see who is online in real
+            time.
+          </p>
+
+          <form id="joinForm" class="join-form">
+            <label>
+              <span>Name</span>
+              <input
+                id="usernameInput"
+                name="username"
+                type="text"
+                maxlength="24"
+                placeholder="Enter your name"
+                required
+              />
+            </label>
+
+            <label>
+              <span>Room</span>
+              <input
+                id="roomInput"
+                name="room"
+                type="text"
+                maxlength="24"
+                placeholder="Enter room name"
+                required
+              />
+            </label>
+
+            <button type="submit">Join Chat</button>
+          </form>
+
+          <p class="helper-text" id="joinError"></p>
+        </div>
+      </section>
+
+      <section class="chat-panel hidden" id="chatPanel">
+        <aside class="sidebar">
+          <p class="eyebrow">CONNECTED</p>
+          <h2 id="roomTitle">Room</h2>
+          <p class="presence">
+            <span class="presence-dot"></span>
+            <span id="userCount">0 people online</span>
+          </p>
+
+          <div class="users-card">
+            <div class="users-header">
+              <h3>Active Now</h3>
+            </div>
+            <ul id="usersList" class="users-list"></ul>
+          </div>
+        </aside>
+
+        <main class="chat-card">
+          <div class="chat-header">
+            <div>
+              <p class="eyebrow">LIVE ROOM</p>
+              <h2>Conversation</h2>
+            </div>
+          </div>
+
+          <div id="messages" class="messages"></div>
+
+          <form id="messageForm" class="message-form">
+            <input
+              id="messageInput"
+              type="text"
+              maxlength="500"
+              placeholder="Type a message..."
+              autocomplete="off"
+            />
+            <button type="submit">Send</button>
+          </form>
+        </main>
+      </section>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+  </html>
